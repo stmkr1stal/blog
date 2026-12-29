@@ -18,6 +18,8 @@ Including another URLconf
 from django.contrib import admin
 from django.http.response import HttpResponse
 from django.urls import path
+from articles.views import articles_list
+from lalafo.views import ads_list, active_ads
 
 
 def hello_world(r):
@@ -49,4 +51,7 @@ urlpatterns = [
     path("email/", email),
     path("contact/", contact),
     path("about/", about),
+    path('', articles_list),
+    path('lalafo/', ads_list),
+    path('lalafo/active/', active_ads),
 ]
